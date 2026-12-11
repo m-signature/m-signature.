@@ -131,7 +131,7 @@ button.preview[data-gate-visual]{display:block;width:100%;color:inherit;text-ali
 .meteorSky{opacity:.95}
 .meteorSky .shoot{width:clamp(85px,25vw,145px);height:2px;--distance:clamp(150px,48vw,330px);--fall:clamp(83px,26.5vw,182px);filter:none;box-shadow:0 0 5px #eac58255;will-change:transform,opacity;animation-name:mobileMeteorFall}
 .meteorSky .shoot:before{width:4px;height:4px;top:-1px;box-shadow:0 0 7px #fff0bb}
-@keyframes mobileMeteorFall{0%{opacity:0;transform:translate3d(0,0,0) rotate(var(--angle))}2%{opacity:1}10%{opacity:.95}16%,100%{opacity:0;transform:translate3d(var(--dx),var(--fall),0) rotate(var(--angle))}}
+@keyframes mobileMeteorFall{0%{opacity:0;transform:translate3d(0,0,0) rotate(var(--angle))}2%{opacity:1;transform:translate3d(calc(var(--dx) * .12),calc(var(--fall) * .12),0) rotate(var(--angle))}10%{opacity:.95;transform:translate3d(calc(var(--dx) * .625),calc(var(--fall) * .625),0) rotate(var(--angle))}16%,100%{opacity:0;transform:translate3d(var(--dx),var(--fall),0) rotate(var(--angle))}}
 }
 </style></head><body><a href="#main" class="skip" id="skip"></a><div id="site"><h1>Премиальный сайт интеллектуальной автоматизации</h1></div><dialog id="dialog"></dialog><script>
 'use strict';
