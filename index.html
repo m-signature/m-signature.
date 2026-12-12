@@ -309,10 +309,10 @@ function maybeTypeTitle(){
 function startIntroduction(){
  const end=()=>{introFinished=true;maybeTypeTitle()};
  if(motionDisabled()){end();return}
- if(!mobileMotion.matches){try{
+ try{
   if(sessionStorage.getItem('ms-signature-intro-17')){end();return}
   sessionStorage.setItem('ms-signature-intro-17','1')
- }catch{}}
+ }catch{}
  const source=document.querySelector('.signature');
  const intro=document.createElement('dialog');
  let safetyTimer;
@@ -373,7 +373,7 @@ document.addEventListener('pointerleave',e=>{
 motionPreference.addEventListener('change',()=>{if(!motionDisabled())maybeTypeTitle()});
 let tappedCardTimer;
 document.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse' || !mobileMotion.matches)return;const card=e.target.closest('.niches .card');if(!card)return;document.querySelectorAll('.niches .card.is-tapped').forEach(x=>x.classList.remove('is-tapped'));card.classList.add('is-tapped');clearTimeout(tappedCardTimer);tappedCardTimer=setTimeout(()=>card.classList.remove('is-tapped'),750);},{passive:true});
-window.addEventListener('pageshow',e=>{if(e.persisted && mobileMotion.matches){cancelAnimationFrame(titleFrame);document.querySelector('.typed-copy')?.remove();document.querySelector('.hero h1')?.classList.remove('typing-title');introFinished=false;startIntroduction();}});
+window.addEventListener('pageshow',e=>{if(e.persisted && mobileMotion.matches){introFinished=true;maybeTypeTitle();}});
 
 render();startIntroduction();nicheModal();
 
